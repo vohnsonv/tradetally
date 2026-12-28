@@ -21,7 +21,7 @@
              number takes priority for available space. -->
         <div class="@3xl:flex-[2] min-w-0 flex flex-col" data-onboarding-metric="net-result" :data-metric-spotlight="spotlight === 'net-result' ? '' : undefined">
           <div class="flex items-baseline justify-between mb-1 gap-2">
-            <span class="text-label whitespace-nowrap">{{ rMode ? 'Net R' : 'Net P&L' }}</span>
+            <span class="text-label whitespace-nowrap">{{ rMode ? $t('dashboard.netR') : $t('dashboard.netPnl') }}</span>
             <div class="flex items-center gap-2 min-w-0">
               <span class="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap truncate">{{ rangeLabel }}</span>
               <!-- $ / R toggle: lets the ribbon be shared without dollar values -->
@@ -76,11 +76,11 @@
             </div>
             <div class="mt-1 text-xs text-gray-500 dark:text-gray-400 text-mono-num">
               <span v-if="totalTrades > 0">
-                {{ totalTrades }} {{ totalTrades === 1 ? 'trade' : 'trades' }}<!--
-                --><span v-if="tradingDays > 0"> · {{ tradingDays }} {{ tradingDays === 1 ? 'day' : 'days' }}</span><!--
-                --><span v-if="totalCosts > 0 && !rMode"> · {{ formatCurrency(totalCosts) }} costs</span>
+                {{ totalTrades }} {{ totalTrades === 1 ? $t('dashboard.trade') : $t('dashboard.trades') }}<!--
+                --><span v-if="tradingDays > 0"> · {{ tradingDays }} {{ tradingDays === 1 ? $t('dashboard.day') : $t('dashboard.days') }}</span><!--
+                --><span v-if="totalCosts > 0 && !rMode"> · {{ formatCurrency(totalCosts) }} {{ $t('dashboard.costs') }}</span>
               </span>
-              <span v-else class="italic">Import trades to see your P&amp;L</span>
+              <span v-else class="italic">{{ $t('dashboard.importToSeePnl') }}</span>
             </div>
           </div>
         </div>
@@ -94,37 +94,37 @@
              to keep them from overflowing into adjacent cells. -->
         <div class="grid grid-cols-2 gap-3 @md:grid-cols-[1.5fr_1fr_1fr_1fr] @sm:gap-4 @3xl:flex-[4] @3xl:gap-6 @3xl:border-l @3xl:border-gray-200 @3xl:dark:border-gray-700 @3xl:pl-4 @4xl:pl-6">
           <div class="flex flex-col min-w-0" data-onboarding-metric="win-rate" :data-metric-spotlight="spotlight === 'win-rate' ? '' : undefined">
-            <div class="text-label mb-1">Win Rate</div>
+            <div class="text-label mb-1">{{ $t('dashboard.winRate') }}</div>
             <div class="mt-auto pt-1">
               <div class="text-mono-num text-lg @sm:text-xl @3xl:text-2xl @4xl:text-3xl font-semibold tracking-tight" :class="winRateClass">
-                {{ totalTrades > 0 ? formatPercent(winRate) : '—' }}<span v-if="totalTrades > 0" class="text-xs font-normal text-gray-500 dark:text-gray-400"> incl. BE</span>
+                {{ totalTrades > 0 ? formatPercent(winRate) : '—' }}<span v-if="totalTrades > 0" class="text-xs font-normal text-gray-500 dark:text-gray-400"> {{ $t('dashboard.inclBe') }}</span>
               </div>
               <div class="text-xs text-gray-500 dark:text-gray-400 text-mono-num mt-0.5 truncate">
-                <span v-if="totalTrades > 0">{{ winningTrades }}W · {{ losingTrades }}L<span v-if="breakevenTrades > 0"> · {{ formatPercent(winRateExcludingBe) }} excl. BE</span></span>
+                <span v-if="totalTrades > 0">{{ winningTrades }}W · {{ losingTrades }}L<span v-if="breakevenTrades > 0"> · {{ formatPercent(winRateExcludingBe) }} {{ $t('dashboard.exclBe') }}</span></span>
                 <span v-else>—</span>
               </div>
             </div>
           </div>
 
           <div class="flex flex-col min-w-0 @3xl:border-l @3xl:border-gray-200 @3xl:dark:border-gray-700 @3xl:pl-4 @4xl:pl-6" data-onboarding-metric="profit-factor" :data-metric-spotlight="spotlight === 'profit-factor' ? '' : undefined">
-            <div class="text-label mb-1">Profit Factor</div>
+            <div class="text-label mb-1">{{ $t('dashboard.profitFactor') }}</div>
             <div class="mt-auto pt-1">
               <div class="text-mono-num text-lg @sm:text-xl @3xl:text-2xl @4xl:text-3xl font-semibold tracking-tight" :class="profitFactorClass">
                 {{ profitFactorDisplay }}
               </div>
               <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">
-                <span v-if="profitFactorDisplay === '∞'">No losses</span>
-                <span v-else-if="profitFactor >= 2">Strong</span>
-                <span v-else-if="profitFactor >= 1.3">Solid</span>
-                <span v-else-if="profitFactor >= 1">Marginal</span>
-                <span v-else-if="totalTrades > 0">Losing</span>
+                <span v-if="profitFactorDisplay === '∞'">{{ $t('dashboard.noLosses') }}</span>
+                <span v-else-if="profitFactor >= 2">{{ $t('dashboard.strong') }}</span>
+                <span v-else-if="profitFactor >= 1.3">{{ $t('dashboard.solid') }}</span>
+                <span v-else-if="profitFactor >= 1">{{ $t('dashboard.marginal') }}</span>
+                <span v-else-if="totalTrades > 0">{{ $t('dashboard.losing') }}</span>
                 <span v-else>—</span>
               </div>
             </div>
           </div>
 
           <div class="flex flex-col min-w-0 @3xl:border-l @3xl:border-gray-200 @3xl:dark:border-gray-700 @3xl:pl-4 @4xl:pl-6" data-onboarding-metric="streak" :data-metric-spotlight="spotlight === 'streak' ? '' : undefined">
-            <div class="text-label mb-1">Streak</div>
+            <div class="text-label mb-1">{{ $t('dashboard.streak') }}</div>
             <div class="mt-auto pt-1">
               <div class="flex items-baseline gap-1 min-w-0">
                 <div
@@ -136,11 +136,11 @@
                 </div>
                 <!-- "2L days" read as a cryptic unit; spell out win/loss -->
                 <span v-if="currentStreak !== 0" class="text-xs text-gray-500 dark:text-gray-400 lowercase whitespace-nowrap">
-                  {{ currentStreak > 0 ? 'win' : 'loss' }} {{ Math.abs(currentStreak) === 1 ? 'day' : 'days' }}
+                  {{ currentStreak > 0 ? $t('dashboard.win') : $t('dashboard.loss') }} {{ Math.abs(currentStreak) === 1 ? $t('dashboard.day') : $t('dashboard.days') }}
                 </span>
               </div>
               <div class="text-xs text-gray-500 dark:text-gray-400 text-mono-num mt-0.5 truncate" v-if="bestWinStreak > 0" title="Longest run of consecutive winning days">
-                best {{ bestWinStreak }}W
+                {{ $t('dashboard.best') }} {{ bestWinStreak }}W
               </div>
               <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5" v-else>—</div>
             </div>
@@ -162,7 +162,7 @@
             :data-metric-spotlight="spotlight === 'score' ? '' : undefined"
             @click="toggleScore"
           >
-            <div class="text-label mb-1">Score</div>
+            <div class="text-label mb-1">{{ $t('dashboard.score') }}</div>
             <div class="mt-auto pt-1">
               <div class="flex items-baseline gap-1 min-w-0">
                 <span class="text-mono-num text-lg @sm:text-xl @3xl:text-2xl @4xl:text-3xl font-semibold tracking-tight" :class="scoreClass">
@@ -195,15 +195,15 @@
         v-if="todayTradeCount > 0"
         class="mt-4 pt-3 border-t border-dashed border-gray-200 dark:border-gray-700 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs"
       >
-        <span class="text-label">Today</span>
+        <span class="text-label">{{ $t('dashboard.today') }}</span>
         <span class="text-data-secondary text-mono-num">
-          {{ todayTradeCount }} {{ todayTradeCount === 1 ? 'trade' : 'trades' }}
+          {{ todayTradeCount }} {{ todayTradeCount === 1 ? $t('dashboard.trade') : $t('dashboard.trades') }}
         </span>
         <span class="text-mono-num font-medium" :class="todayPnlClass">
           {{ rMode ? formatSignedR(todayR) : formatSignedCurrency(todayPnl) }}
         </span>
         <span class="text-gray-500 dark:text-gray-400 text-mono-num" v-if="avgDailyTrades > 0">
-          avg {{ formatDecimal(avgDailyTrades, { digits: 1 }) }}/day
+          {{ $t('dashboard.avgPerDay', { avg: formatDecimal(avgDailyTrades, { digits: 1 }) }) }}
         </span>
       </div>
     </div>

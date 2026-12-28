@@ -17,15 +17,15 @@
     <div ref="dashboardHeaderRef" class="mb-8">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 class="heading-page">Dashboard</h1>
+          <h1 class="heading-page">{{ $t('dashboard.title') }}</h1>
           <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            Trading performance analytics and insights
+            {{ $t('dashboard.subtitle') }}
           </p>
           <div
             v-if="selectedAccount"
             class="callout-info mt-2 inline-flex max-w-full items-center text-xs font-medium"
           >
-            Viewing: <span class="ml-1 truncate">{{ selectedAccountLabel }}</span>
+            {{ $t('dashboard.viewing') }} <span class="ml-1 truncate">{{ selectedAccountLabel }}</span>
           </div>
           
           <!-- Market Status and Refresh Indicator -->
@@ -520,7 +520,7 @@
             <template v-if="element.id === 'ai-insight'">
               <div v-if="showProLock" class="card" data-testid="ai-insight-locked">
                 <div class="card-body">
-                  <h3 class="heading-card">AI Insight</h3>
+                  <h3 class="heading-card">{{ $t('dashboard.aiInsight') }}</h3>
                   <ProUpgradePrompt
                     variant="compact"
                     feature="ai_analysis"
@@ -543,9 +543,9 @@
                 <div class="lg:col-span-2">
                   <div class="card-dense h-full flex flex-col">
                     <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-                      <h3 class="heading-card">Cumulative P&amp;L</h3>
+                      <h3 class="heading-card">{{ $t('dashboard.cumulativePnl') }}</h3>
                       <span class="text-xs text-gray-500 dark:text-gray-400 text-mono-num">
-                        {{ analytics?.dailyPnL?.length || 0 }} {{ analytics?.dailyPnL?.length === 1 ? 'day' : 'days' }}
+                        {{ analytics?.dailyPnL?.length || 0 }} {{ analytics?.dailyPnL?.length === 1 ? $t('dashboard.day') : $t('dashboard.days') }}
                       </span>
                     </div>
                     <!-- Body grows to fill the card so the chart matches the
@@ -554,7 +554,7 @@
                          keeps it usable when stacked on mobile. -->
                     <div class="card-dense-body flex-1 min-h-0 flex flex-col">
                       <div v-if="(analytics?.dailyPnL?.length || 0) === 0" class="flex-1 flex items-center justify-center text-center text-sm text-gray-500 dark:text-gray-400">
-                        Your equity curve appears here once you log trades.
+                        {{ $t('dashboard.emptyEquity') }}
                       </div>
                       <div v-else class="flex-1 min-h-[280px]">
                         <EquityCurveChart

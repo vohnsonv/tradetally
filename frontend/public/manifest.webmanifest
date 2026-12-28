@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "TradeTally",
-  "short_name": "TradeTally",
+  "name": "MaviTrade",
+  "short_name": "MaviTrade",
   "description": "Open-source trading journal and investment tracker.",
   "start_url": "/",
   "scope": "/",

@@ -1,10 +1,22 @@
 <template>
   <div class="content-wrapper py-8">
-    <div class="mb-8">
-      <h1 class="heading-page">Trading Accounts</h1>
-      <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        Manage your brokerage accounts for trade imports and cashflow tracking.
-      </p>
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="heading-page">Trading Accounts</h1>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+          Manage your brokerage accounts for trade imports and cashflow tracking.
+        </p>
+      </div>
+      <div class="w-full sm:w-64 shrink-0">
+        <label for="accountsPrimaryCurrency" class="label">Main Portfolio Currency</label>
+        <BaseSelect
+          id="accountsPrimaryCurrency"
+          :model-value="selectedCurrency"
+          @update:model-value="handleCurrencyChange"
+          :options="currencySelectOptions"
+          :disabled="savingCurrency"
+        />
+      </div>
     </div>
 
     <!-- Guided onboarding: step 4 of tour -->
@@ -73,6 +85,27 @@
                 <BaseSelect
                   v-model="form.broker"
                   :options="[
+                    { value: 'profit', label: 'Profit (Neologica)' },
+                    { value: 'xp', label: 'XP Investimentos' },
+                    { value: 'clear', label: 'Clear Corretora' },
+                    { value: 'rico', label: 'Rico Investimentos' },
+                    { value: 'btg', label: 'BTG Pactual' },
+                    { value: 'genial', label: 'Genial Investimentos' },
+                    { value: 'nuinvest', label: 'NuInvest / Nubank' },
+                    { value: 'inter', label: 'Banco Inter' },
+                    { value: 'agora', label: 'Ágora Investimentos' },
+                    { value: 'toro', label: 'Toro Investimentos' },
+                    { value: 'itau', label: 'Itaú Corretora (Íon)' },
+                    { value: 'safra', label: 'Safra Corretora' },
+                    { value: 'modalmais', label: 'Modalmais' },
+                    { value: 'cmcapital', label: 'CM Capital' },
+                    { value: 'terra', label: 'Terra Investimentos' },
+                    { value: 'ativa', label: 'Ativa Investimentos' },
+                    { value: 'guide', label: 'Guide Investimentos' },
+                    { value: 'bb', label: 'BB Investimentos' },
+                    { value: 'orama', label: 'Órama' },
+                    { value: 'avenue', label: 'Avenue' },
+                    { value: 'nomad', label: 'Nomad' },
                     { value: 'schwab', label: 'Charles Schwab' },
                     { value: 'thinkorswim', label: 'thinkorswim' },
                     { value: 'ibkr', label: 'Interactive Brokers' },
@@ -94,14 +127,14 @@
               <div>
                 <label for="initialBalance" class="label">Initial Balance</label>
                 <div class="relative">
-                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">$</span>
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">{{ currencySymbol }}</span>
                   <input
                     id="initialBalance"
                     v-model.number="form.initialBalance"
                     type="number"
                     step="0.01"
                     min="0"
-                    class="input pl-7"
+                    class="input pl-9"
                     placeholder="0.00"
                   />
                 </div>
@@ -444,12 +477,39 @@ import { useAccountsStore } from '@/stores/accounts'
 import { useGlobalAccountFilter } from '@/composables/useGlobalAccountFilter'
 import { useTradesStore } from '@/stores/trades'
 import { useNotification } from '@/composables/useNotification'
+import { useCurrencyFormatter, CURRENCY_OPTIONS } from '@/composables/useCurrencyFormatter'
 
 const authStore = useAuthStore()
 const accountsStore = useAccountsStore()
 const tradesStore = useTradesStore()
 const router = useRouter()
 const { showSuccess, showWarning } = useNotification()
+const { currencySymbol, currencyCode } = useCurrencyFormatter()
+
+const savingCurrency = ref(false)
+const selectedCurrency = computed(() => currencyCode.value || 'USD')
+const currencySelectOptions = CURRENCY_OPTIONS.map(c => ({
+  value: c.code,
+  label: `${c.code} - ${c.name} (${c.symbol})`
+}))
+
+async function handleCurrencyChange(nextCurrency) {
+  const code = nextCurrency || 'USD'
+  savingCurrency.value = true
+  try {
+    await api.put('/settings', { displayCurrency: code })
+    await Promise.all([
+      authStore.fetchUser(),
+      tradesStore.fetchTrades()
+    ])
+    showSuccess('Success', `Primary currency updated to ${code}`)
+  } catch (err) {
+    console.error('Failed to update primary currency:', err)
+    showWarning('Error', err.response?.data?.error || 'Failed to update primary currency')
+  } finally {
+    savingCurrency.value = false
+  }
+}
 const { selectedAccount, clearAccount, fetchAccounts: refreshGlobalAccounts } = useGlobalAccountFilter()
 
 const loading = ref(true)
@@ -500,6 +560,27 @@ const brokerLabels = {
   fidelity: 'Fidelity',
   sierrachart: 'Sierra Chart',
   ninjatrader: 'NinjaTrader',
+  profit: 'Profit (Neologica)',
+  xp: 'XP Investimentos',
+  clear: 'Clear Corretora',
+  rico: 'Rico Investimentos',
+  btg: 'BTG Pactual',
+  genial: 'Genial Investimentos',
+  nuinvest: 'NuInvest / Nubank',
+  inter: 'Banco Inter',
+  agora: 'Ágora Investimentos',
+  toro: 'Toro Investimentos',
+  itau: 'Itaú Corretora (Íon)',
+  safra: 'Safra Corretora',
+  modalmais: 'Modalmais',
+  cmcapital: 'CM Capital',
+  terra: 'Terra Investimentos',
+  ativa: 'Ativa Investimentos',
+  guide: 'Guide Investimentos',
+  bb: 'BB Investimentos',
+  orama: 'Órama',
+  avenue: 'Avenue',
+  nomad: 'Nomad',
   other: 'Other'
 }
 

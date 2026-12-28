@@ -5,8 +5,8 @@
       <div class="flex justify-between h-16">
         <div class="flex items-center">
           <router-link to="/" class="flex items-center px-2 py-2 text-xl font-bold text-primary-700">
-            <img src="/favicon.svg" alt="TradeTally Logo" class="h-8 w-auto mr-2" />
-            TradeTally
+            <img src="/mavitrade-logo.png" alt="MaviTrade Logo" class="h-8 w-8 rounded-lg object-cover mr-2" />
+            MaviTrade
           </router-link>
 
           <div class="hidden sm:ml-12 sm:flex sm:space-x-2">

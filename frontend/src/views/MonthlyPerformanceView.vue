@@ -969,8 +969,8 @@ const createWinRateChart = () => {
                 {
                     label: "Win Rate %",
                     data,
-                    borderColor: "rgb(240, 129, 42)", // primary-500
-                    backgroundColor: "rgba(240, 129, 42, 0.1)",
+                    borderColor: "rgb(59, 130, 246)", // primary-500
+                    backgroundColor: "rgba(59, 130, 246, 0.1)",
                     borderWidth: 2,
                     // Straight segments, and months without trades are gaps
                     // (null) rather than 0%, so the line never invents a dip.

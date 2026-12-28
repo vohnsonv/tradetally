@@ -15,17 +15,17 @@ export default {
       },
       colors: {
         primary: {
-          50: '#fef5ea',
-          100: '#fde7ca',
-          200: '#fcd098',
-          300: '#fab05b',
-          400: '#f78f2f',
-          500: '#F0812A',
-          600: '#e46a16',
-          700: '#bd4f13',
-          800: '#973f17',
-          900: '#7a3616',
-          950: '#431c0b',
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
+          950: '#172554',
         },
         success: '#15803d', // green-700, the win green used in text and charts
         danger: '#dc2626',  // red-600

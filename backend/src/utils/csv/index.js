@@ -13,6 +13,7 @@ const { parseIBKRTransactions } = require('./parsers/ibkr');
 const { parseLightspeedTransactions } = require('./parsers/lightspeed');
 const { parseMetaTrader5History } = require('./parsers/metatrader');
 const { parsePaperMoneyTransactions } = require('./parsers/papermoney');
+const { parseProfitNeologica } = require('./parsers/profit');
 const { parseQuestradeTransactions } = require('./parsers/questrade');
 const { parseSchwabTrades } = require('./parsers/schwab');
 const { decodeSierraChartActivityData, hasSierraChartExportPriceScale, isSierraChartBinary, parseSierraChartTransactions } = require('./parsers/sierraChart');
@@ -453,6 +454,12 @@ async function parseCSVForBroker(fileBuffer, broker = 'generic', context = {}) {
     if (broker === 'sierrachart') {
       parseOptions.delimiter = '\t';
       console.log('Using tab-delimited parsing for Sierra Chart Trade Activity Log');
+    }
+
+    if (broker === 'profit') {
+      parseOptions.delimiter = ';';
+      parseOptions.bom = true;
+      console.log('Using semicolon-delimited parsing for Profit (Neologica) CSV');
     }
 
     if (broker === 'schwab') {
@@ -1183,6 +1190,20 @@ async function parseCSVForBroker(fileBuffer, broker = 'generic', context = {}) {
       const result = await parseTradervueCompletedTrades(records, context);
       console.log('Finished Tradervue completed trade parsing');
       return wrapResultWithDiagnostics(result, diagnostics, [], userTimezone);
+    }
+
+    if (broker === 'profit') {
+      console.log('Starting Profit (Neologica) transaction parsing');
+      const result = await parseProfitNeologica(records, existingPositions, context);
+      console.log('Finished Profit (Neologica) transaction parsing');
+
+      const tradeGroupingSettings = context.tradeGroupingSettings || { enabled: true, timeGapMinutes: 60 };
+      let finalTrades = result;
+      if (tradeGroupingSettings.enabled && result.length > 0) {
+        finalTrades = applyTradeGrouping(result, tradeGroupingSettings);
+      }
+
+      return wrapResultWithDiagnostics(finalTrades, diagnostics, [], userTimezone);
     }
 
     if (broker === 'tradovate') {

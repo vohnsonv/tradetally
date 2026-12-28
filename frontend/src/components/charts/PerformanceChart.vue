@@ -109,8 +109,8 @@ function createChart() {
         {
           label: cumulativeLabel,
           data: cumulativeData,
-          borderColor: '#F0812A',
-          backgroundColor: 'rgba(240, 129, 42, 0.08)',
+          borderColor: '#3B82F6',
+          backgroundColor: 'rgba(59, 130, 246, 0.08)',
           order: 1,
           pointRadius: labels.length > 60 ? 0 : 2,
           yAxisID: 'y1'

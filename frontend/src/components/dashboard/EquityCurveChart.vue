@@ -66,8 +66,8 @@ function renderChart() {
           tension: 0.15,
           pointRadius: 0,
           pointHoverRadius: 4,
-          pointHoverBackgroundColor: '#F0812A',
-          pointHoverBorderColor: '#F0812A'
+          pointHoverBackgroundColor: '#3B82F6',
+          pointHoverBorderColor: '#3B82F6'
         }]
       },
       options: {

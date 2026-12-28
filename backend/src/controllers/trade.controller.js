@@ -2300,7 +2300,8 @@ const tradeController = {
                 tradingview: 'TradingView',
                 tradovate: 'Tradovate',
                 ninjatrader: 'NinjaTrader',
-                sierrachart: 'Sierra Chart'
+                sierrachart: 'Sierra Chart',
+                profit: 'Profit (Neologica)'
               };
               const accountBroker = broker === 'auto'
                 ? parseDiagnostics?.detectedBroker

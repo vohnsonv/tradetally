@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import api from '@/services/api'
 import { TRADE_CHART_RESOLUTION_PREFERENCE_KEY } from '@/utils/tradeChartPreferences'
+import { syncLocaleFromStorage } from '@/i18n'
 
 // Keys whose values live inside the user_settings.ui_preferences JSONB blob.
 // The same key is also used as the localStorage key so callers can keep
@@ -43,7 +44,8 @@ export const SYNCED_KEYS = Object.freeze([
   'setupOrder',
   'tagOrder',
   'backtestChartPreferences',
-  'collapsedSections'
+  'collapsedSections',
+  'locale'
 ])
 
 const SYNCED_KEY_SET = new Set(SYNCED_KEYS)
@@ -141,8 +143,9 @@ export const useUiPreferencesStore = defineStore('uiPreferences', () => {
       }
     }
 
-    // Apply dark mode immediately so the DOM matches before NavBar mounts.
+    // Apply dark mode and locale immediately so the DOM matches before NavBar mounts.
     applyDarkModeFromStorage()
+    syncLocaleFromStorage()
     initialized.value = true
   }
 

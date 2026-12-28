@@ -1456,7 +1456,8 @@ const brokerFormatOptions = computed(() => {
         { value: 'ninjatrader', label: 'NinjaTrader' },
         { value: 'questrade', label: 'Questrade' },
         { value: 'tradestation', label: 'TradeStation' },
-        { value: 'tastytrade', label: 'Tastytrade' }
+        { value: 'tastytrade', label: 'Tastytrade' },
+        { value: 'profit', label: 'Profit (Neologica)' }
       ]
     }
   ]
@@ -1620,6 +1621,16 @@ const brokerGuides = {
       'Upload the original file; both execution rows and completed Trade Performance rows are supported.'
     ],
     warning: 'Export the grid itself rather than an account summary. Keep the original Entry/Exit or Action/Price headers intact.'
+  },
+  profit: {
+    title: 'Profit (Neologica)',
+    badge: 'Supported',
+    steps: [
+      'No Profit, abra a Lista de Ordens (ou Histórico de Ordens) e exporte como CSV.',
+      'Mantenha o delimitador ponto e vírgula (;) e os cabeçalhos originais (Corretora, Ativo, Lado, Status, Qtd Executada, Média).',
+      'Ordens rejeitadas e canceladas são ignoradas automaticamente; apenas execuções preenchidas são importadas.'
+    ],
+    warning: 'Suporta ativos BMF/B3 (ex.: WIN, WDO, IND, DOL) com valores em R$ e datas no formato brasileiro.'
   },
   tradingview: {
     title: 'TradingView',
@@ -1999,6 +2010,7 @@ function formatBrokerName(broker) {
     metatrader5: 'MetaTrader 5',
     projectx: 'ProjectX',
     wealthsimple: 'Wealthsimple',
+    profit: 'Profit (Neologica)',
     generic: 'Generic CSV',
     other: 'Other'
   }

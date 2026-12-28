@@ -5,13 +5,14 @@ const practice = require('../services/practice');
 const { createRateLimiter } = require('../utils/rateLimit');
 const limit = createRateLimiter({ windowMs: 900000, max: 6, message: 'Please wait before generating another draft.' });
 const handler = fn => async (req, res, next) => {
-  try { await fn(req.user.id, req.body || {}, res); } catch (err) { next(err); }
+  try { await fn(req.user.id, req.body || {}, res, req); } catch (err) { next(err); }
 };
 const valid = ({style,focus}) => practice.styles.includes(style) && practice.focuses.includes(focus);
 
-router.get('/', handler(async (id, _, res) => {
+router.get('/', handler(async (id, _, res, req) => {
+  const account = req.query.account || null;
   const { rows } = await db.query(`SELECT style, focus, to_char(started_on, 'YYYY-MM-DD') AS started_on FROM practice_profiles WHERE user_id=$1`, [id]);
-  res.json({ profile: rows[0] || null, sessions: await practice.sessions(id) });
+  res.json({ profile: rows[0] || null, sessions: await practice.sessions(id, account) });
 }));
 
 router.put('/', handler(async (id, body, res) => {

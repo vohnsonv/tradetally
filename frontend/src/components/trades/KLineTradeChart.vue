@@ -718,7 +718,7 @@ function pnlMeasurementExtendData() {
 }
 
 function getPrimaryColor() {
-  return getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#F0812A'
+  return getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#3B82F6'
 }
 
 function isDarkMode() {

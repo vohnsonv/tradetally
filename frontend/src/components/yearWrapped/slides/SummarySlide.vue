@@ -238,7 +238,7 @@ async function downloadSummaryCard() {
     // Read active theme accent color from DOM so the exported PNG matches the user's theme
     const accentColor = accentProbe.value
       ? getComputedStyle(accentProbe.value).color
-      : '#f0812a'
+      : '#3b82f6'
 
     // Background
     ctx.fillStyle = '#09090b'

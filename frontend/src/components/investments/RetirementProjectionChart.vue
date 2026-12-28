@@ -51,7 +51,7 @@ function createChart() {
   const textColor = isDark ? '#D1D5DB' : '#374151'
   const gridColor = isDark ? 'rgba(75, 85, 99, 0.32)' : 'rgba(209, 213, 219, 0.65)'
   const primaryColor = getComputedStyle(document.documentElement)
-    .getPropertyValue('--color-primary-500').trim() || '#F0812A'
+    .getPropertyValue('--color-primary-500').trim() || '#3B82F6'
   const historicalColors = ['#64748B', '#0F766E', '#7C3AED']
   const longestTimeline = props.scenarios.reduce(
     (longest, scenario) => scenario.timeline?.length > longest.length ? scenario.timeline : longest,

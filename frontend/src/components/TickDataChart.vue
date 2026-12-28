@@ -356,7 +356,7 @@ export default {
             }
 
             // Draw price line
-            ctx.strokeStyle = "#F0812A";
+            ctx.strokeStyle = "#3B82F6";
             ctx.lineWidth = 2;
             ctx.beginPath();
 

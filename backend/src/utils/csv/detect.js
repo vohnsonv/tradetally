@@ -1078,6 +1078,18 @@ function detectBrokerFormat(fileBuffer) {
       return 'ninjatrader';
     }
 
+    const isProfitNeologica =
+      headers.includes('corretora') &&
+      headers.includes('ativo') &&
+      headers.includes('lado') &&
+      headers.includes('status') &&
+      (headers.includes('clordid') || headers.includes('qtd executada'));
+
+    if (isProfitNeologica) {
+      console.log('[AUTO-DETECT] Detected: Profit (Neologica) CSV');
+      return 'profit';
+    }
+
     // Default to generic if no specific format detected
     console.log('[AUTO-DETECT] No specific format detected, using generic parser');
     return 'generic';
@@ -1092,7 +1104,8 @@ function findLikelyDelimitedHeaderLine(lines, maxLines = 15) {
   const headerKeywords = [
     'date', 'time', 'symbol', 'side', 'type', 'action', 'price', 'qty', 'quantity',
     'commission', 'description', 'order', 'profit', 'pnl', 'fill', 'entry', 'exit',
-    'trade', 'status', 'account', 'instrument', 'position', 'rate', 'connection'
+    'trade', 'status', 'account', 'instrument', 'position', 'rate', 'connection',
+    'corretora', 'ativo', 'lado', 'clordid', 'quantidade'
   ];
   const delimiters = [',', ';', '\t'];
   let fallback = null;

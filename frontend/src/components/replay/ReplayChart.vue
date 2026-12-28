@@ -348,7 +348,7 @@ function addStudySeries(study, paneIndex) {
       )
       series.signal = chart.addSeries(
         LightweightCharts.LineSeries,
-        { ...LINE_DEFAULTS, color: '#f97316', priceFormat: { type: 'price', precision: 4, minMove: 0.0001 } },
+        { ...LINE_DEFAULTS, color: '#3b82f6', priceFormat: { type: 'price', precision: 4, minMove: 0.0001 } },
         paneIndex
       )
       break
@@ -848,7 +848,7 @@ function addTradePriceLines() {
     { key: 'take_profit', color: '#15803d', title: 'Target' }
   ]
   if (props.trade?.instrument_type === 'option') {
-    lines.push({ key: 'strike_price', color: '#F0812A', title: 'Strike' })
+    lines.push({ key: 'strike_price', color: '#3B82F6', title: 'Strike' })
   }
   for (const line of lines) {
     const value = props.trade?.[line.key]

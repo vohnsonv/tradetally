@@ -29,16 +29,15 @@
       <router-link
         to="/dashboard"
         @click="closeDrawer"
-        class="flex min-w-0 flex-1 items-center gap-2.5"
-        :class="{ 'flex-none justify-center': isCollapsed }"
+        class="flex min-w-0 flex-1 items-center justify-center"
+        :class="{ 'flex-none': isCollapsed }"
       >
-        <img src="/favicon.svg" alt="TradeTally" class="h-8 w-auto shrink-0" />
-        <div v-if="!isCollapsed" class="min-w-0 flex-1">
-          <div class="truncate text-sm font-semibold text-gray-900 dark:text-white">TradeTally</div>
-          <div class="truncate text-xs text-gray-500 dark:text-gray-500">
-            Trading Journal
-          </div>
-        </div>
+        <img
+          src="/mavitrade-logo.png"
+          alt="MaviTrade"
+          class="object-contain shrink-0"
+          :class="isCollapsed ? 'h-8 w-8' : 'h-12 w-auto max-w-full'"
+        />
       </router-link>
       <button
         @click="closeDrawer"
@@ -66,7 +65,7 @@
           @focus="prefetchRoute(item.to)"
           class="nav-item group/nav relative"
           :class="[ isCollapsed ? 'justify-center px-0' : '', isItemActive(item) ? 'nav-item--active' : '' ]"
-          :title="isCollapsed ? item.name : ''"
+          :title="isCollapsed ? item.label : ''"
         >
           <span
             class="absolute left-0 top-1.5 bottom-1.5 w-[2px] origin-center rounded-r-sm bg-primary-500 transition-transform duration-200 ease-out"
@@ -77,7 +76,7 @@
             class="h-5 w-5 shrink-0 transition-colors"
             :class="isItemActive(item) ? 'text-primary-700 dark:text-primary-400' : 'text-gray-400 group-hover/nav:text-gray-600 dark:text-gray-500 dark:group-hover/nav:text-gray-300'"
           />
-          <span v-if="!isCollapsed" class="flex-1">{{ item.name }}</span>
+          <span v-if="!isCollapsed" class="flex-1">{{ item.label }}</span>
           <span
             v-if="!isCollapsed && item.badge === 'pro'"
             class="badge-neutral shrink-0 px-1.5 py-0 text-[10px] uppercase tracking-wider"
@@ -92,7 +91,7 @@
             @click="handleGroupClick(item)"
             class="nav-item group/nav relative w-full"
             :class="[ isCollapsed ? 'justify-center px-0' : '', isGroupActive(item) ? 'nav-item--group-active' : '' ]"
-            :title="isCollapsed ? item.name : ''"
+            :title="isCollapsed ? item.label : ''"
           >
             <span
               class="absolute left-0 top-1.5 bottom-1.5 w-[2px] origin-center rounded-r-sm bg-primary-500 transition-transform duration-200 ease-out"
@@ -103,7 +102,7 @@
               class="h-5 w-5 shrink-0 transition-colors"
               :class="isGroupActive(item) ? 'text-primary-700 dark:text-primary-400' : 'text-gray-400 group-hover/nav:text-gray-600 dark:text-gray-500 dark:group-hover/nav:text-gray-300'"
             />
-            <span v-if="!isCollapsed" class="flex-1 text-left">{{ item.name }}</span>
+            <span v-if="!isCollapsed" class="flex-1 text-left">{{ item.label }}</span>
             <ChevronRightIcon
               v-if="!isCollapsed"
               class="h-4 w-4 shrink-0 text-gray-400 transition-transform duration-200 dark:text-gray-500"
@@ -130,7 +129,7 @@
                     class="nav-sub-item group/sub"
                     :style="{ animationDelay: `${subIdx * 25}ms` }"
                   >
-                    <span class="flex-1 truncate">{{ sub.name }}</span>
+                    <span class="flex-1 truncate">{{ sub.label }}</span>
                     <ArrowTopRightOnSquareIcon class="h-3 w-3 shrink-0 text-gray-400 dark:text-gray-500" />
                   </a>
                   <router-link
@@ -143,7 +142,7 @@
                     :class="isItemActive(sub) ? 'nav-sub-item--active' : ''"
                     :style="{ animationDelay: `${subIdx * 25}ms` }"
                   >
-                    <span class="flex-1 truncate">{{ sub.name }}</span>
+                    <span class="flex-1 truncate">{{ sub.label }}</span>
                     <span
                       v-if="sub.badge === 'pro'"
                       class="badge-neutral shrink-0 px-1.5 py-0 text-[10px] uppercase tracking-wider"
@@ -289,7 +288,7 @@
                 class="h-4 w-4 shrink-0 transition-colors"
                 :class="$route.name === 'profile' ? 'text-primary-500 dark:text-primary-400' : 'text-gray-400 group-hover/item:text-primary-500 dark:text-gray-500 dark:group-hover/item:text-primary-400'"
               />
-              <span class="flex-1">My Profile</span>
+              <span class="flex-1">{{ t('nav.myProfile') }}</span>
               <ChevronRightIcon class="popover-chevron" />
             </router-link>
 
@@ -310,7 +309,7 @@
                 class="h-4 w-4 shrink-0 transition-colors"
                 :class="$route.name === 'price-alerts' ? 'text-primary-500 dark:text-primary-400' : 'text-gray-400 group-hover/item:text-primary-500 dark:text-gray-500 dark:group-hover/item:text-primary-400'"
               />
-              <span class="flex-1">Price Alerts</span>
+              <span class="flex-1">{{ t('nav.priceAlerts') }}</span>
               <ChevronRightIcon class="popover-chevron" />
             </router-link>
 
@@ -332,7 +331,7 @@
                 class="h-4 w-4 shrink-0 transition-colors"
                 :class="isAdminRouteActive ? 'text-primary-500 dark:text-primary-400' : 'text-gray-400 group-hover/item:text-primary-500 dark:text-gray-500 dark:group-hover/item:text-primary-400'"
               />
-              <span class="flex-1">Admin</span>
+              <span class="flex-1">{{ t('nav.admin') }}</span>
               <ChevronRightIcon class="popover-chevron" />
             </router-link>
           </div>
@@ -345,7 +344,7 @@
             >
               <span class="popover-accent popover-accent--danger scale-y-0 group-hover/item:scale-y-100"></span>
               <ArrowRightOnRectangleIcon class="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover/item:text-red-500 dark:text-gray-500 dark:group-hover/item:text-red-400" />
-              <span class="flex-1 text-left">Log out</span>
+              <span class="flex-1 text-left">{{ t('nav.logOut') }}</span>
               <ChevronRightIcon class="popover-chevron group-hover/item:text-red-400" />
             </button>
           </div>
@@ -361,13 +360,13 @@
       @focus="prefetchRoute('/settings')"
       class="nav-item group/nav border-t border-gray-200/80 dark:border-gray-800/60"
       :class="[ isCollapsed ? 'justify-center px-0' : '', $route.name === 'settings' ? 'nav-item--active' : '' ]"
-      :title="isCollapsed ? 'Settings' : ''"
+      :title="isCollapsed ? t('nav.settings') : ''"
     >
       <Cog6ToothIcon
         class="h-5 w-5 shrink-0 transition-colors"
         :class="$route.name === 'settings' ? 'text-primary-700 dark:text-primary-400' : 'text-gray-400 group-hover/nav:text-gray-600 dark:text-gray-500 dark:group-hover/nav:text-gray-300'"
       />
-      <span v-if="!isCollapsed" class="flex-1">Settings</span>
+      <span v-if="!isCollapsed" class="flex-1">{{ t('nav.settings') }}</span>
     </router-link>
 
     <!-- API Docs link -->
@@ -377,13 +376,13 @@
       rel="noopener noreferrer"
       class="nav-item group/nav"
       :class="isCollapsed ? 'justify-center px-0' : ''"
-      :title="isCollapsed ? 'API Docs' : ''"
+      :title="isCollapsed ? t('nav.apiDocs') : ''"
     >
       <CodeBracketSquareIcon
         class="h-5 w-5 shrink-0 text-gray-400 transition-colors group-hover/nav:text-gray-600 dark:text-gray-500 dark:group-hover/nav:text-gray-300"
       />
       <template v-if="!isCollapsed">
-        <span class="flex-1">API Docs</span>
+        <span class="flex-1">{{ t('nav.apiDocs') }}</span>
         <ArrowTopRightOnSquareIcon class="h-3.5 w-3.5 shrink-0 text-gray-400 dark:text-gray-500" />
       </template>
     </a>
@@ -395,12 +394,12 @@
       @click="handleInstallApp"
       class="nav-item group/nav w-full text-left"
       :class="isCollapsed ? 'justify-center px-0' : ''"
-      :title="isCollapsed ? 'Install App' : ''"
+      :title="isCollapsed ? t('nav.installApp') : ''"
     >
       <ArrowDownTrayIcon
         class="h-5 w-5 shrink-0 text-primary-700 transition-colors group-hover/nav:text-primary-800 dark:text-primary-400 dark:group-hover/nav:text-primary-300"
       />
-      <span v-if="!isCollapsed" class="flex-1 font-medium text-primary-700 dark:text-primary-300">Install App</span>
+      <span v-if="!isCollapsed" class="flex-1 font-medium text-primary-700 dark:text-primary-300">{{ t('nav.installApp') }}</span>
     </button>
 
     <!-- Footer icon row -->
@@ -412,8 +411,8 @@
       <button
         @click="toggleDarkMode"
         class="btn-icon p-2"
-        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-        :title="isDark ? 'Light mode' : 'Dark mode'"
+        :aria-label="isDark ? t('nav.lightMode') : t('nav.darkMode')"
+        :title="isDark ? t('nav.lightMode') : t('nav.darkMode')"
       >
         <SunIcon v-if="isDark" class="h-5 w-5" />
         <MoonIcon v-else class="h-5 w-5" />
@@ -472,6 +471,9 @@ import {
 
 import GlobalAccountSelector from '@/components/layout/GlobalAccountSelector.vue'
 import NotificationBell from '@/components/common/NotificationBell.vue'
+import { useI18n } from '@/i18n'
+
+const { t } = useI18n()
 
 const route = useRoute()
 const authStore = useAuthStore()
@@ -517,9 +519,10 @@ const apiDocsUrl = computed(() => {
 
 const navItems = computed(() => {
   const items = [
-    { name: 'Dashboard', icon: HomeIcon, to: '/dashboard', route: 'dashboard' },
+    { name: 'Dashboard', label: t('nav.dashboard'), icon: HomeIcon, to: '/dashboard', route: 'dashboard' },
     {
       name: 'Trades',
+      label: t('nav.trades'),
       icon: ChartBarSquareIcon,
       to: '/trades',
       route: 'trades',
@@ -527,75 +530,83 @@ const navItems = computed(() => {
     },
     {
       name: 'Journal',
+      label: t('nav.journal'),
       icon: BookOpenIcon,
       to: '/diary',
       route: 'diary',
       activeRoutes: ['diary-create', 'diary-edit']
     },
-    { name: 'Calendar', icon: CalendarIcon, to: '/calendar', route: 'calendar' },
-    { name: 'AI Chat', icon: ChatBubbleLeftRightIcon, to: '/ai-chat', route: 'ai-chat' },
+    { name: 'Calendar', label: t('nav.calendar'), icon: CalendarIcon, to: '/calendar', route: 'calendar' },
+    { name: 'AI Chat', label: t('nav.aiChat'), icon: ChatBubbleLeftRightIcon, to: '/ai-chat', route: 'ai-chat' },
     {
       name: 'Reports',
+      label: t('nav.reports'),
       icon: PresentationChartLineIcon,
       items: [
-        { name: 'Performance', to: '/metrics', route: 'metrics' },
-        { name: 'Monthly', to: '/metrics/monthly', route: 'monthly-performance' },
-        { name: 'Edge Report', to: '/metrics/edge-report', route: 'edge-report', badge: 'pro' },
-        { name: 'Tax Report', to: '/metrics/tax-report', route: 'tax-report' },
-        { name: 'Trade Management', to: '/analysis/trade-management', route: 'trade-management', badge: 'pro' },
-        { name: 'Partial Exits', to: '/metrics/partial-exits', route: 'partial-exit-analytics', badge: 'pro' },
-        { name: 'Behavioral', to: '/metrics/behavioral', route: 'behavioral-analytics', badge: 'pro' },
-        { name: 'Health', to: '/metrics/health', route: 'health-analytics', badge: 'pro' }
+        { name: 'Performance', label: t('nav.performance'), to: '/metrics', route: 'metrics' },
+        { name: 'Monthly', label: t('nav.monthly'), to: '/metrics/monthly', route: 'monthly-performance' },
+        { name: 'Edge Report', label: t('nav.edgeReport'), to: '/metrics/edge-report', route: 'edge-report', badge: 'pro' },
+        { name: 'Tax Report', label: t('nav.taxReport'), to: '/metrics/tax-report', route: 'tax-report' },
+        { name: 'Trade Management', label: t('nav.tradeManagement'), to: '/analysis/trade-management', route: 'trade-management', badge: 'pro' },
+        { name: 'Partial Exits', label: t('nav.partialExits'), to: '/metrics/partial-exits', route: 'partial-exit-analytics', badge: 'pro' },
+        { name: 'Behavioral', label: t('nav.behavioral'), to: '/metrics/behavioral', route: 'behavioral-analytics', badge: 'pro' },
+        { name: 'Health', label: t('nav.health'), to: '/metrics/health', route: 'health-analytics', badge: 'pro' }
       ]
     },
     {
       name: 'Strategy',
+      label: t('nav.strategy'),
       icon: BeakerIcon,
       items: [
-        { name: 'Playbooks & Grading', to: '/analysis/playbooks', route: 'playbooks', badge: 'pro' },
-        { name: 'Backtest Sandbox', to: '/analysis/backtest', route: 'backtest', badge: 'pro' },
-        { name: 'Prop Firm', to: '/analysis/prop-firm', route: 'prop-firm' }
+        { name: 'Playbooks & Grading', label: t('nav.playbooksGrading'), to: '/analysis/playbooks', route: 'playbooks', badge: 'pro' },
+        { name: 'Backtest Sandbox', label: t('nav.backtestSandbox'), to: '/analysis/backtest', route: 'backtest', badge: 'pro' },
+        { name: 'Prop Firm', label: t('nav.propFirm'), to: '/analysis/prop-firm', route: 'prop-firm' }
       ]
     },
     {
       name: 'Investing',
+      label: t('nav.investing'),
       icon: BriefcaseIcon,
       items: [
         {
           name: 'Investments',
+          label: t('nav.investments'),
           to: '/analysis',
           route: 'analysis',
           badge: 'pro',
           activeRoutes: ['stock-analysis', 'holding-detail', 'analysis-compare']
         },
-        { name: 'Watchlists', to: '/markets', route: 'markets', badge: 'pro', activeRoutes: ['watchlist-detail'] },
-        { name: 'Retirement Planner', to: '/analysis/retirement', route: 'retirement-planner', badge: 'pro' }
+        { name: 'Watchlists', label: t('nav.watchlists'), to: '/markets', route: 'markets', badge: 'pro', activeRoutes: ['watchlist-detail'] },
+        { name: 'Retirement Planner', label: t('nav.retirementPlanner'), to: '/analysis/retirement', route: 'retirement-planner', badge: 'pro' }
       ]
     },
     {
       name: 'Accounts',
+      label: t('nav.accounts'),
       icon: BanknotesIcon,
       items: [
-        { name: 'Account & Cashflow', to: '/cashflow', route: 'cashflow' },
-        { name: 'Trading Accounts', to: '/accounts', route: 'accounts' },
-        { name: 'Equity History', to: '/equity-history', route: 'equity-history' }
+        { name: 'Account & Cashflow', label: t('nav.accountCashflow'), to: '/cashflow', route: 'cashflow' },
+        { name: 'Trading Accounts', label: t('nav.tradingAccounts'), to: '/accounts', route: 'accounts' },
+        { name: 'Equity History', label: t('nav.equityHistory'), to: '/equity-history', route: 'equity-history' }
       ]
     },
     {
       name: 'Import',
+      label: t('nav.import'),
       icon: ArrowUpTrayIcon,
       items: [
-        { name: 'CSV Import', to: '/import', route: 'import' },
-        { name: 'Broker Sync', to: '/broker-sync', route: 'broker-sync', activeRoutes: ['settings-broker-sync'] },
-        { name: 'Integrations', to: '/integrations', route: 'integrations' }
+        { name: 'CSV Import', label: t('nav.csvImport'), to: '/import', route: 'import' },
+        { name: 'Broker Sync', label: t('nav.brokerSync'), to: '/broker-sync', route: 'broker-sync', activeRoutes: ['settings-broker-sync'] },
+        { name: 'Integrations', label: t('nav.integrations'), to: '/integrations', route: 'integrations' }
       ]
     },
     {
       name: 'Community',
+      label: t('nav.community'),
       icon: UserGroupIcon,
       items: [
-        { name: 'Leaderboard', to: '/leaderboard', route: 'leaderboard' },
-        { name: 'Community Forum', href: 'https://tradetally.io/forum', external: true }
+        { name: 'Leaderboard', label: t('nav.leaderboard'), to: '/leaderboard', route: 'leaderboard' },
+        { name: 'Community Forum', label: t('nav.communityForum'), href: 'https://tradetally.io/forum', external: true }
       ]
     }
   ]

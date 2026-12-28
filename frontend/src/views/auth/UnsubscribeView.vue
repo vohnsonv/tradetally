@@ -2,7 +2,7 @@
   <div class="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
     <div class="sm:mx-auto sm:w-full sm:max-w-md">
       <div class="flex items-center justify-center gap-2 sm:gap-3">
-        <img src="/favicon.svg?v=2" alt="TradeTally Logo" class="h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0" />
+        <img src="/mavitrade-logo.png" alt="MaviTrade Logo" class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl object-cover flex-shrink-0" />
         <span class="brand-tagline">TRADETALLY</span>
       </div>
       <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">

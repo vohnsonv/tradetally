@@ -480,7 +480,7 @@ function confettiPalette() {
   probe.className = 'text-primary-400'
   probe.style.display = 'none'
   document.body.appendChild(probe)
-  const accent = getComputedStyle(probe).color || '#f78f2f'
+  const accent = getComputedStyle(probe).color || '#60a5fa'
   probe.remove()
   return [accent, accent, '#4ade80', '#ffffff', '#facc15']
 }

@@ -20,7 +20,7 @@ const props = defineProps({
   },
   color: {
     type: String,
-    default: '#F0812A'
+    default: '#3B82F6'
   },
   dataKey: {
     type: String,

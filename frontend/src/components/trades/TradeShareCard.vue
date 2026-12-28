@@ -191,7 +191,7 @@ const COLORS = {
 function themePrimary() {
   // Single source of truth: the CSS token derived from tailwind.config.js.
   const value = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim()
-  return value || '#F0812A'
+  return value || '#3B82F6'
 }
 
 function num(value) {

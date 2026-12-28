@@ -451,7 +451,7 @@ function renderChart() {
   const dark = isDark.value || document.documentElement.classList.contains('dark')
   const textColor = dark ? '#D1D5DB' : '#4B5563'
   const gridColor = dark ? 'rgba(75, 85, 99, 0.35)' : 'rgba(229, 231, 235, 0.9)'
-  const primary = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#F0812A'
+  const primary = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#3B82F6'
 
   const bands = result.value.bands
   const labels = bands.map((band) => band.trade)

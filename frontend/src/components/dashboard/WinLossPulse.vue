@@ -297,7 +297,7 @@ const radius = gaugeW / 2 - arcStrokeWidth
 const trackColor = computed(() => 'rgba(156, 163, 175, 0.25)')
 const arcColor = computed(() => {
   if (winRate.value >= 60) return '#15803d'
-  if (winRate.value >= 45) return '#F0812A'
+  if (winRate.value >= 45) return '#3B82F6'
   return '#dc2626'
 })
 const tickColor = computed(() => 'rgba(156, 163, 175, 0.5)')

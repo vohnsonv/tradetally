@@ -17,7 +17,7 @@
     <div class="max-w-md w-full space-y-8">
       <div>
         <div class="flex items-center justify-center mb-6 gap-2 sm:gap-3">
-          <img :src="logoSrc" alt="TradeTally Logo" class="h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0" />
+          <img :src="logoSrc" alt="MaviTrade Logo" class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl object-cover flex-shrink-0" />
           <span class="brand-tagline">DOMINATE WITH DATA</span>
         </div>
         <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-white">
@@ -164,7 +164,7 @@ const { registrationConfig, fetchRegistrationConfig } = useRegistrationMode()
 
 // Bound rather than static so the SFC compiler leaves the public URL alone
 // (a static absolute src becomes a module import the unit tests can't load).
-const logoSrc = '/favicon.svg?v=2'
+const logoSrc = '/mavitrade-logo.png'
 const isDark = ref(localStorage.getItem('darkMode') === 'true')
 const showPassword = ref(false)
 // The Terms page ships only where a hosted instance defines it; self-hosted

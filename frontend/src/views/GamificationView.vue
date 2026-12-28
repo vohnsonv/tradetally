@@ -2295,20 +2295,20 @@ export default {
 @keyframes achievement-highlight-pulse {
     0% {
         box-shadow:
-            0 0 0 0 rgba(240, 129, 42, 0.6),
-            0 0 20px 0 rgba(240, 129, 42, 0.35);
+            0 0 0 0 rgba(59, 130, 246, 0.6),
+            0 0 20px 0 rgba(59, 130, 246, 0.35);
         transform: scale(1);
     }
     50% {
         box-shadow:
-            0 0 0 14px rgba(240, 129, 42, 0),
-            0 0 45px 10px rgba(240, 129, 42, 0.5);
+            0 0 0 14px rgba(59, 130, 246, 0),
+            0 0 45px 10px rgba(59, 130, 246, 0.5);
         transform: scale(1.025);
     }
     100% {
         box-shadow:
-            0 0 0 0 rgba(240, 129, 42, 0),
-            0 0 20px 0 rgba(240, 129, 42, 0);
+            0 0 0 0 rgba(59, 130, 246, 0),
+            0 0 20px 0 rgba(59, 130, 246, 0);
         transform: scale(1);
     }
 }

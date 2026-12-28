@@ -534,10 +534,10 @@ function ensureLoop() {
 
 // Color palettes scale with the celebration tier
 const PALETTES = {
-  small: ['#F0812A', '#FAB05B', '#FFD700', '#FCD098'],
-  medium: ['#F0812A', '#FFD700', '#FFB36B', '#FFFFFF', '#FAB05B', '#F78F2F'],
-  large: ['#F0812A', '#FFD700', '#FF6B6B', '#6BFFB8', '#9D7AFF', '#FFFFFF', '#FAB05B'],
-  mega: ['#F0812A', '#FFD700', '#FF6B6B', '#6BFFB8', '#9D7AFF', '#FFFFFF', '#FAB05B', '#FF85DA', '#5AC8FA']
+  small: ['#3B82F6', '#93C5FD', '#FFD700', '#BFDBFE'],
+  medium: ['#3B82F6', '#FFD700', '#FFB36B', '#FFFFFF', '#93C5FD', '#60A5FA'],
+  large: ['#3B82F6', '#FFD700', '#FF6B6B', '#6BFFB8', '#9D7AFF', '#FFFFFF', '#93C5FD'],
+  mega: ['#3B82F6', '#FFD700', '#FF6B6B', '#6BFFB8', '#9D7AFF', '#FFFFFF', '#93C5FD', '#FF85DA', '#5AC8FA']
 }
 
 // Burst colors follow the badge's rarity so the pop matches what landed
@@ -546,7 +546,7 @@ const RARITY_BURST = {
   uncommon:  ['#22c55e', '#86efac', '#FFD700', '#FFFFFF'],
   rare:      ['#06b6d4', '#67e8f9', '#FFD700', '#FFFFFF'],
   epic:      ['#8b5cf6', '#c4b5fd', '#FF85DA', '#FFD700', '#FFFFFF'],
-  legendary: ['#F0812A', '#FFD700', '#FFC83D', '#FAB05B', '#FFFFFF']
+  legendary: ['#3B82F6', '#FFD700', '#FFC83D', '#93C5FD', '#FFFFFF']
 }
 
 const RARITY_BURST_POWER = { common: 0.8, uncommon: 0.9, rare: 1, epic: 1.15, legendary: 1.35 }
@@ -705,7 +705,7 @@ function drawBeam(ctx, t) {
   const sweepFade = Math.max(0, 1 - t * 0.9)
   const beamGradient = ctx.createLinearGradient(0, 0, 0, h)
   beamGradient.addColorStop(0, 'rgba(255, 215, 0, 0)')
-  beamGradient.addColorStop(0.55, `rgba(240, 129, 42, ${0.18 * sweepFade})`)
+  beamGradient.addColorStop(0.55, `rgba(59, 130, 246, ${0.18 * sweepFade})`)
   beamGradient.addColorStop(0.85, `rgba(255, 215, 0, ${0.32 * sweepFade})`)
   beamGradient.addColorStop(1, `rgba(255, 235, 130, ${0.45 * sweepFade})`)
   ctx.fillStyle = beamGradient
@@ -1136,16 +1136,16 @@ onBeforeUnmount(() => {
 .badge-uncommon  { --badge-edge: #15803d; background-image: linear-gradient(to bottom, #5be38d, #22c55e); }
 .badge-rare      { --badge-edge: #0e7490; background-image: linear-gradient(to bottom, #3ddcf0, #06b6d4); }
 .badge-epic      { --badge-edge: #6d28d9; background-image: linear-gradient(to bottom, #b39dfc, #8b5cf6); }
-.badge-legendary { --badge-edge: #bd4f13; background-image: linear-gradient(to bottom, #FFC83D, #F0812A); }
-.badge-level     { --badge-edge: #bd4f13; background-image: linear-gradient(to bottom, #FFC83D, #F0812A); }
+.badge-legendary { --badge-edge: #1d4ed8; background-image: linear-gradient(to bottom, #FFC83D, #3B82F6); }
+.badge-level     { --badge-edge: #1d4ed8; background-image: linear-gradient(to bottom, #FFC83D, #3B82F6); }
 
 /* Sunburst rays behind the badge, tinted per rarity */
 .stage-common    { --ray: rgba(148, 163, 184, 0.28); color: #94a3b8; }
 .stage-uncommon  { --ray: rgba(34, 197, 94, 0.22);   color: #22c55e; }
 .stage-rare      { --ray: rgba(6, 182, 212, 0.22);   color: #06b6d4; }
 .stage-epic      { --ray: rgba(139, 92, 246, 0.24);  color: #a78bfa; }
-.stage-legendary { --ray: rgba(240, 129, 42, 0.28);  color: #FFC83D; }
-.stage-level     { --ray: rgba(240, 129, 42, 0.28);  color: #FFC83D; }
+.stage-legendary { --ray: rgba(59, 130, 246, 0.28);  color: #FFC83D; }
+.stage-level     { --ray: rgba(59, 130, 246, 0.28);  color: #FFC83D; }
 
 .sunburst {
   background: repeating-conic-gradient(var(--ray) 0deg 12deg, transparent 12deg 30deg);
@@ -1211,7 +1211,7 @@ onBeforeUnmount(() => {
 .xp-pop { animation: xpPop 0.5s ease-in-out; }
 
 /* Progress bar highlight stripe (the glossy top line on a game progress bar) */
-.xp-fill { box-shadow: 0 0 8px rgba(240, 129, 42, 0.5); }
+.xp-fill { box-shadow: 0 0 8px rgba(59, 130, 246, 0.5); }
 .xp-fill::after {
   content: '';
   position: absolute;

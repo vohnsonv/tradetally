@@ -273,7 +273,7 @@ function createChart() {
 
   // Get primary color from CSS custom property or use default
   // Theme accent; --color-primary-500 is exported from tailwind.config.js in main.css.
-  const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#F0812A'
+  const primaryColor = getComputedStyle(document.documentElement).getPropertyValue('--color-primary-500').trim() || '#3B82F6'
 
   const datasets = [
     {

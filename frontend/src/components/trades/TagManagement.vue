@@ -328,7 +328,7 @@ const showTagDropdown = ref(false);
 const showTagManager = ref(false);
 const availableTags = ref([]);
 const newTagName = ref("");
-const newTagColor = ref("#F0812A");
+const newTagColor = ref("#3B82F6");
 const creatingTag = ref(false);
 
 // Close dropdown when clicking outside
@@ -375,7 +375,7 @@ async function createTag() {
 
         availableTags.value.push(response.data.tag);
         newTagName.value = "";
-        newTagColor.value = "#F0812A";
+        newTagColor.value = "#3B82F6";
     } catch (error) {
         console.error("[ERROR] Failed to create tag:", error);
         showError("Tag not created", error.response?.data?.message || "Failed to create tag");

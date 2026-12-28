@@ -1,9 +1,9 @@
 <template>
     <div class="content-wrapper py-8">
         <div class="mb-8">
-            <h1 class="heading-page">App Settings</h1>
+            <h1 class="heading-page">{{ t("settings.title") }}</h1>
             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                Configure your application preferences and AI provider settings.
+                {{ t("settings.subtitle") }}
             </p>
         </div>
 
@@ -25,19 +25,45 @@
         <div class="space-y-8">
             <!-- General Tab -->
             <template v-if="activeTab === 'general'">
+                <!-- Language -->
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="heading-card mb-2">
+                            {{ t("settings.language.title") }}
+                        </h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                            {{ t("settings.language.description") }}
+                        </p>
+
+                        <div>
+                            <label for="interfaceLanguage" class="label">
+                                {{ t("settings.language.label") }}
+                            </label>
+                            <BaseSelect
+                                id="interfaceLanguage"
+                                :model-value="locale"
+                                @update:model-value="handleLocaleChange"
+                                :options="availableLocales"
+                            />
+                            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                {{ t("settings.language.help") }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Analytics Preferences -->
                 <div class="card">
                     <div class="card-body">
                         <h3
                             class="heading-card mb-6"
                         >
-                            Analytics Preferences
+                            {{ t("settings.analytics.title") }}
                         </h3>
                         <p
                             class="text-sm text-gray-600 dark:text-gray-400 mb-6"
                         >
-                            Customize how your trading analytics are calculated
-                            and displayed.
+                            {{ t("settings.analytics.description") }}
                         </p>
 
                         <form
@@ -46,13 +72,13 @@
                         >
                             <div class="pb-6">
                                 <label for="statisticsCalculation" class="label"
-                                    >Statistics Calculation Method</label
+                                    >{{ t("settings.analytics.statisticsMethod") }}</label
                                 >
                                 <BaseSelect
                                     v-model="analyticsForm.statisticsCalculation"
                                     :options="[
-                                        { value: 'average', label: 'Average (Mean)' },
-                                        { value: 'median', label: 'Median' }
+                                        { value: 'average', label: t('settings.analytics.averageMean') },
+                                        { value: 'median', label: t('settings.analytics.median') }
                                     ]"
                                 />
                                 <p
@@ -80,7 +106,7 @@
                                             for="analyticsPositionGrouping"
                                             class="block text-sm font-semibold text-gray-900 dark:text-white"
                                         >
-                                            Win Rate by Whole Trade
+                                            {{ t("settings.analytics.winRateByWholeTrade") }}
                                         </label>
                                         <p
                                             class="mt-1.5 text-sm text-gray-500 dark:text-gray-400 leading-relaxed"
@@ -127,7 +153,7 @@
                                                 id="edgeReportEnabledLabel"
                                                 class="block text-sm font-semibold text-gray-900 dark:text-white"
                                             >
-                                                Weekly Edge Report
+                                                {{ t("settings.analytics.weeklyEdgeReport") }}
                                             </span>
                                             <span
                                                 v-if="edgeReportLocked"
@@ -184,7 +210,7 @@
                             </div>
 
                             <div class="py-6">
-                                <label class="label">Breakeven Tolerance</label>
+                                <label class="label">{{ t("settings.analytics.breakevenTolerance") }}</label>
                                 <div
                                     class="segmented mt-2"
                                     role="group"
@@ -1568,6 +1594,7 @@ import { useAccountsStore } from "@/stores/accounts";
 import { useVersionStore } from "@/stores/version";
 import { useUiPreferencesStore } from "@/stores/uiPreferences";
 import { useNotification } from "@/composables/useNotification";
+import { useI18n } from "@/i18n";
 import { useProAccess } from "@/composables/useProAccess";
 import { useProUpgradeCta } from "@/composables/useProUpgradeCta";
 import api from "@/services/api";
@@ -1652,17 +1679,29 @@ const apiIcon = mdiApi;
 const activeTab = ref("general");
 
 // Tabs configuration
+const { t, locale, availableLocales, setLocale } = useI18n();
+
+function handleLocaleChange(nextLocale) {
+    const applied = setLocale(nextLocale);
+    uiPreferencesStore.notifyChanged("locale", applied);
+    const matched = availableLocales.find((item) => item.value === applied);
+    showSuccess(
+        t("settings.language.title"),
+        t("settings.language.updated", { language: matched?.label || applied }),
+    );
+}
+
 const tabs = computed(() => {
     const baseTabs = [
-        { id: "general", label: "General" },
-        { id: "ai", label: "AI & Integrations" },
-        { id: "trading", label: "Trading" },
-        { id: "data", label: "Data Management" },
+        { id: "general", label: t("settings.tabs.general") },
+        { id: "ai", label: t("settings.tabs.ai") },
+        { id: "trading", label: t("settings.tabs.trading") },
+        { id: "data", label: t("settings.tabs.data") },
     ];
 
     // Add System tab (error reporting + logs) for admin users
     if (authStore.user?.role === "admin") {
-        baseTabs.push({ id: "admin", label: "System" });
+        baseTabs.push({ id: "admin", label: t("settings.tabs.admin") });
     }
 
     return baseTabs;

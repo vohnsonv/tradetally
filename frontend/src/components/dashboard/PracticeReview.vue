@@ -4,7 +4,7 @@
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 class="heading-card">{{ editing ? 'Set your review focus' : day ? 'Session debrief' : 'Your first review' }}</h2>
         <span v-if="day && !editing" class="text-xs text-gray-500 dark:text-gray-400">
-          All accounts <template v-if="prior.length">· Compared with {{ prior.length }} prior {{ prior.length === 1 ? 'session' : 'sessions' }}</template>
+          {{ selectedAccount ? selectedAccountLabel : 'All accounts' }} <template v-if="prior.length">· Compared with {{ prior.length }} prior {{ prior.length === 1 ? 'session' : 'sessions' }}</template>
         </span>
       </div>
       <button v-if="editing" class="btn-link text-sm" :disabled="pending" @click="skip">Close setup</button>
@@ -78,6 +78,8 @@ import { LightBulbIcon } from '@heroicons/vue/24/outline'
 import BaseSelect from '../common/BaseSelect.vue'
 import api from '@/services/api'
 import { useAnalytics } from '@/composables/useAnalytics'
+import { useGlobalAccountFilter } from '@/composables/useGlobalAccountFilter'
+import { useCurrencyFormatter } from '@/composables/useCurrencyFormatter'
 import { focuses, progress } from '@/utils/practice'
 import PracticeSetup from '../onboarding/PracticeSetup.vue'
 // hidden: another dashboard prompt owns the screen right now.
@@ -86,7 +88,7 @@ import PracticeSetup from '../onboarding/PracticeSetup.vue'
 const props = defineProps({ first: Boolean, userId: String, hidden: Boolean, suppressSetup: Boolean })
 const emit = defineEmits(['setup-prompt'])
 const skipKey = () => 'practice-skipped-' + props.userId
-const cacheKey = () => props.userId ? 'practice-review-' + props.userId : null
+const cacheKey = () => props.userId ? `practice-review-${props.userId}-${selectedAccount.value || 'all'}` : null
 function skip() {
   editing.value = false
   autoSetup.value = false
@@ -97,6 +99,8 @@ function openSetup() {
   editing.value = true
 }
 const { track } = useAnalytics()
+const { selectedAccount, selectedAccountLabel } = useGlobalAccountFilter()
+const { formatCurrency, currencyCode } = useCurrencyFormatter()
 const profile = ref(null)
 const sessions = ref([])
 const index = ref(0)
@@ -136,7 +140,7 @@ const metrics = computed(() => {
   const s = day.value
   const color = s.net > 0 ? 'text-green-700 dark:text-green-400' : s.net < 0 ? 'text-red-600 dark:text-red-400' : ''
   return [
-    { label:'Net P&L · USD', value:usd.format(s.net), previous:usd.format(total('net') / (prior.value.length || 1)), color, ...trend(d => d.net) },
+    { label:`Net P&L · ${currencyCode.value || 'USD'}`, value:formatCurrency(s.net), previous:formatCurrency(total('net') / (prior.value.length || 1)), color, ...trend(d => d.net) },
     { label:'Closed trades', value:s.trades, previous:average.value.toFixed(1), ...trend(d => d.trades) },
     { label:'Win rate', value:pct(s.wins,s.trades), previous:pct(total('wins'),total('trades')), ...trend(d => d.wins / d.trades) },
     { label:'Recorded stops', value:pct(s.stops,s.trades), previous:pct(total('stops'),total('trades')), ...trend(d => d.stops / d.trades) }
@@ -190,14 +194,13 @@ try {
   if (cached) apply(cached)
 } catch { /* Corrupt or unavailable cache: wait for the request. */ }
 
-onMounted(async () => {
-  // Watch only after the cached state is applied, so only user input counts.
+async function fetchPractice(respectTouch = false) {
   let touched = false
-  const stopTouch = watch([index, editing, pending], () => { touched = true })
+  const stopTouch = respectTouch ? watch([index, editing, pending], () => { touched = true }) : () => {}
   try {
-    const {data} = await api.get('/playbooks/practice')
+    const params = selectedAccount.value ? { account: selectedAccount.value } : {}
+    const { data } = await api.get('/playbooks/practice', { params })
     stopTouch()
-    // Do not reset a card the user is already working in.
     if (touched && ready.value) return
     if (!apply(data)) {
       const key = cacheKey()
@@ -207,6 +210,12 @@ onMounted(async () => {
     writeCache()
   } catch { /* Leave the existing dashboard available. */ }
   finally { stopTouch() }
+}
+
+onMounted(() => fetchPractice(true))
+watch(selectedAccount, () => {
+  index.value = 0
+  fetchPractice(false)
 })
 async function save(choice) {
   pending.value = true

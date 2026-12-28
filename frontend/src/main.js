@@ -17,6 +17,8 @@ import { initPwaInstall } from './composables/usePwaInstall'
 import { initializeGrowthBook, updateGrowthBookContext } from './services/growthbook'
 import { createChunkLoadRecovery } from './utils/chunkLoadRecovery'
 import { installDialogBehavior } from './lib/dialogBehavior'
+import { i18nPlugin, locale } from './i18n'
+import { initDomTranslator } from './i18n/domTranslator'
 
 const app = createApp(App)
 initPwaInstall()
@@ -35,6 +37,7 @@ router.onError((error, to) => {
 })
 
 app.use(createPinia())
+app.use(i18nPlugin)
 // router is installed inside bootstrap() after checkAuth() so the initial
 // navigation fires with the correct auth state. Installing it here would let
 // the router guard fire before the /auth/me response arrives, causing users
@@ -148,6 +151,7 @@ async function bootstrap() {
     // Initial navigation failures happen before App's error listener exists.
     // Mount the shell so a persistent failure offers Reload.
     app.mount('#app')
+  initDomTranslator(locale.value)
     window.dispatchEvent(new CustomEvent('app-runtime-error', {
       detail: { message: error?.message || 'Navigation failed', stack: error?.stack || '' }
     }))
@@ -155,6 +159,7 @@ async function bootstrap() {
   }
 
   app.mount('#app')
+  initDomTranslator(locale.value)
   // Escape, focus trap, scroll lock and focus restore for every dialog
   // (BaseModal opts out via data-dialog-managed and handles its own).
   installDialogBehavior(document.body)

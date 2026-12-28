@@ -5,20 +5,32 @@ const { fxUsd } = require('../utils/tradeFx');
 const styles = ['', 'scalper', 'day_trading', 'swing', 'position'];
 const focuses = ['plan', 'frequency', 'reset', 'exit', 'protect', 'review'];
 
-async function sessions(userId) {
+async function sessions(userId, account = null) {
   // Same trade dates and sample exclusion as the weekly digest. Never send
   // identifiers, symbols, notes or dollar amounts to the playbook model.
+  const params = [userId];
+  let accountFilter = '';
+  let accountFilterT = '';
+  if (account === '__unsorted__') {
+    accountFilter = ' AND account_identifier IS NULL';
+    accountFilterT = ' AND t.account_identifier IS NULL';
+  } else if (account) {
+    params.push(account);
+    accountFilter = ` AND account_identifier = $${params.length}`;
+    accountFilterT = ` AND t.account_identifier = $${params.length}`;
+  }
+
   const { rows } = await db.query(`
     WITH recent AS (
       SELECT DISTINCT trade_date FROM trades
       WHERE user_id=$1 AND exit_price IS NOT NULL AND pnl IS NOT NULL
-        AND trade_date IS NOT NULL AND ${realTradeSql()}
+        AND trade_date IS NOT NULL AND ${realTradeSql()}${accountFilter}
       ORDER BY trade_date DESC LIMIT 21
     ), ordered AS (
       SELECT t.*, row_number() OVER (PARTITION BY t.trade_date ORDER BY t.entry_time,t.id) AS sequence
       FROM trades t JOIN recent USING (trade_date)
       WHERE t.user_id=$1 AND t.exit_price IS NOT NULL AND t.pnl IS NOT NULL
-        AND ${realTradeSql('t')}
+        AND ${realTradeSql('t')}${accountFilterT}
     )
     SELECT to_char(t.trade_date,'YYYY-MM-DD') AS day, count(*)::int AS trades,
       count(*) FILTER (WHERE t.pnl > 0)::int AS wins,
@@ -32,7 +44,7 @@ async function sessions(userId) {
     FROM ordered t LEFT JOIN practice_reviews r
       ON r.user_id=t.user_id AND r.session_day=t.trade_date
     GROUP BY t.trade_date, r.kept, r.focus ORDER BY t.trade_date DESC LIMIT 21
-  `, [userId]);
+  `, params);
   return rows;
 }
 

@@ -1,5 +1,6 @@
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { locale } from '@/i18n'
 
 // Currency metadata for symbol extraction and display
 const CURRENCY_OPTIONS = [
@@ -36,10 +37,11 @@ const numberFormatterCache = new Map()
 const symbolCache = new Map()
 
 function getCurrencyFormatter(currency, minimumFractionDigits, maximumFractionDigits) {
-  const key = `${currency}|${minimumFractionDigits}|${maximumFractionDigits}`
+  const intlLocale = locale.value === 'pt-BR' ? 'pt-BR' : locale.value === 'es' ? 'es-ES' : 'en-US'
+  const key = `${intlLocale}|${currency}|${minimumFractionDigits}|${maximumFractionDigits}`
   let formatter = numberFormatterCache.get(key)
   if (!formatter) {
-    formatter = new Intl.NumberFormat('en-US', {
+    formatter = new Intl.NumberFormat(intlLocale, {
       style: 'currency',
       currency,
       minimumFractionDigits,

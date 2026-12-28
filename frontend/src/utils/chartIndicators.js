@@ -205,7 +205,7 @@ export const STUDY_TYPES = Object.freeze({
     label: 'VWAP',
     pane: 'price',
     params: [],
-    defaultColor: '#F0812A'
+    defaultColor: '#3B82F6'
   },
   sma: {
     label: 'SMA',
@@ -309,7 +309,7 @@ export function normalizeStudies(list) {
 /** Map the legacy { vwap, ema9, ema20, volume } toggles onto studies. */
 export function legacyIndicatorsToStudies(indicators = {}) {
   const studies = []
-  if (indicators.vwap) studies.push({ id: 'legacy-vwap', type: 'vwap', params: {}, color: '#F0812A' })
+  if (indicators.vwap) studies.push({ id: 'legacy-vwap', type: 'vwap', params: {}, color: '#3B82F6' })
   if (indicators.ema9) studies.push({ id: 'legacy-ema9', type: 'ema', params: { period: 9 }, color: '#0ea5e9' })
   if (indicators.ema20) studies.push({ id: 'legacy-ema20', type: 'ema', params: { period: 20 }, color: '#ec4899' })
   if (indicators.volume) studies.push({ id: 'legacy-volume', type: 'volume', params: {}, color: '#64748b' })
